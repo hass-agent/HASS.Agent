@@ -40,6 +40,7 @@ namespace HASS.Agent.MQTT
         private bool _connectingFailureNotified = false;
 
         private MqttStatus _status = MqttStatus.Connecting;
+        private readonly object _statusLock = new();
 
         /// <summary>
         /// Returns whether the client is connected
@@ -47,6 +48,7 @@ namespace HASS.Agent.MQTT
         public bool IsConnected() => _mqttClient is { IsConnected: true };
 
         private bool _isReady = false;
+
         /// <summary>
         /// Returns whether MqttManager is ready for operation
         /// </summary>
@@ -167,8 +169,20 @@ namespace HASS.Agent.MQTT
                 }
             }
 
-            // nope, call it
-            _status = MqttStatus.Disconnected;
+            // nope, call it - unless we reconnected after the last check: then OnMqttConnected
+            // has already set the status, and overwriting it would leave us 'disconnected' for good
+            lock (_statusLock)
+            {
+                if (IsConnected())
+                {
+                    _isReady = true;
+
+                    return;
+                }
+
+                _status = MqttStatus.Disconnected;
+            }
+            
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Stopped);
 
             // log if we're not shutting down, but only once
@@ -220,8 +234,15 @@ namespace HASS.Agent.MQTT
                 }
             }
 
-            // nope, call it
-            _status = MqttStatus.Error;
+            // nope, call it - unless we connected after the last check (see OnMqttDisconnected)
+            lock (_statusLock)
+            {
+                if (IsConnected())
+                    return;
+
+                _status = MqttStatus.Error;
+            }
+            
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Failed);
 
             // log only once
@@ -245,7 +266,11 @@ namespace HASS.Agent.MQTT
 
         private Task OnMqttConnected(MqttClientConnectedEventArgs arg)
         {
-            _status = MqttStatus.Connected;
+            lock (_statusLock)
+            {
+                _status = MqttStatus.Connected;
+            }
+            
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Ok);
             Log.Information("[MQTT] Connected");
 
@@ -280,7 +305,11 @@ namespace HASS.Agent.MQTT
                 Variables.DeviceConfig = null;
 
                 // reset state
-                _status = MqttStatus.Connecting;
+                lock (_statusLock)
+                {
+                    _status = MqttStatus.Connecting;
+                }
+                
                 Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
                 _disconnectionNotified = false;
                 _connectingFailureNotified = false;
@@ -291,7 +320,10 @@ namespace HASS.Agent.MQTT
             catch (Exception ex)
             {
                 Log.Fatal(ex, "[MQTT] Error while reloading configuration: {err}", ex.Message);
-                _status = MqttStatus.Error;
+                lock (_statusLock)
+                {
+                    _status = MqttStatus.Error;
+                }
             }
         }
 
@@ -365,6 +397,7 @@ namespace HASS.Agent.MQTT
         /// Publishes the provided message
         /// </summary>
         private DateTime _lastPublishFailedLogged = DateTime.MinValue;
+
         public async Task<bool> PublishAsync(MqttApplicationMessage message)
         {
             if (!Variables.AppSettings.MqttEnabled)
@@ -449,10 +482,25 @@ namespace HASS.Agent.MQTT
                 {
                     var payload = discoverable.GetAutoDiscoveryConfig();
                     if (discoverable.IgnoreAvailability)
+                    {
                         payload.Availability_topic = null;
+                    }
+
+                    if (Variables.AppSettings.MqttDisableDefaultEntityId)
+                    {
+                        if (payload is SensorDiscoveryConfigModel sensorModel) //NOTE(Amadeo): this is ugly, very ugly, not worth effort investment now with rewrite going on though
+                        {
+                            sensorModel.Default_entity_id = null;
+                        }
+                        else if (payload is CommandDiscoveryConfigModel commandModel)
+                        {
+                            commandModel.Default_entity_id = null;
+                        }
+                    }
 
                     messageBuilder.WithPayload(JsonConvert.SerializeObject(payload, payload.GetType(), JsonSerializerSettings));
                 }
+
                 await PublishAsync(messageBuilder.Build());
             }
             catch (Exception ex)
@@ -471,6 +519,7 @@ namespace HASS.Agent.MQTT
         /// Announce our availability
         /// </summary>
         private DateTime _lastAvailableAnnouncement = DateTime.MinValue;
+
         private DateTime _lastAvailableAnnouncementFailedLogged = DateTime.MinValue;
 
         public static readonly JsonSerializerSettings JsonSerializerSettings = new()
@@ -759,7 +808,7 @@ namespace HASS.Agent.MQTT
             {
                 clientTlsOptions.IgnoreCertificateChainErrors = Variables.AppSettings.MqttAllowUntrustedCertificates;
                 clientTlsOptions.IgnoreCertificateRevocationErrors = Variables.AppSettings.MqttAllowUntrustedCertificates;
-                clientTlsOptions.CertificateValidationHandler = delegate (MqttClientCertificateValidationEventArgs _)
+                clientTlsOptions.CertificateValidationHandler = delegate(MqttClientCertificateValidationEventArgs _)
                 {
                     return true;
                 };
@@ -929,7 +978,7 @@ namespace HASS.Agent.MQTT
                     SslProtocol = useTls ? SslProtocols.Tls12 : SslProtocols.None,
                     IgnoreCertificateChainErrors = true,
                     IgnoreCertificateRevocationErrors = true,
-                    CertificateValidationHandler = delegate (MqttClientCertificateValidationEventArgs _)
+                    CertificateValidationHandler = delegate(MqttClientCertificateValidationEventArgs _)
                     {
                         return true;
                     }

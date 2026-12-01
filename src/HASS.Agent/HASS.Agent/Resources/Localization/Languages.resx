@@ -3489,4 +3489,56 @@ Note: due to "Modern Sleep" the sleep commands might behave differently dependin
   <data name="OnboardingMqtt_BtnTest_MessageError" xml:space="preserve">
     <value>Unable to connect.</value>
   </data>
+  <data name="ConfigMqtt_CbDisableDefaultEntityId" xml:space="preserve">
+    <value>Let Home Assistant generate entity IDs</value>
+  </data>
+  <data name="CommandType_PublishSensorCommand" xml:space="preserve">
+    <value>PublishSensorCommand</value>
+  </data>
+  <data name="CommandsManager_PublishSensorCommandDescription" xml:space="preserve">
+    <value>Forces specific sensor to be published right away, ignoring the interval.
+Use name configured in HASS.Agent.</value>
+  </data>
+  <data name="CommandsMod_LblSetting_SensorId" xml:space="preserve">
+    <value>Sensor Name</value>
+  </data>
+  <data name="ConfigStartup_LblInfo2VirtualDesktop" xml:space="preserve">
+    <value>Virtual Desktop Library will cause issues on unsupported systems, enable this option to prevent HASS.Agent from crashing.</value>
+  </data>
+  <data name="ConfigStartup_LblInfo2VirtualDesktopCheckbox" xml:space="preserve">
+    <value>Disable Virtual Desktop library initialization</value>
+  </data>
+  <data name="SensorsManager_SerialPortsSensorDescription" xml:space="preserve">
+    <value>Provides a sensor with the number of serial (COM) ports present.
+
+The ports, including friendly name and USB vendor/product ID, are added as attributes. The sensor is updated immediately when a port is added or removed.</value>
+  </data>
+  <data name="SensorsManager_LibreHardwareMonitorSensorsDescription" xml:space="preserve">
+    <value>Provides sensors read from a LibreHardwareMonitor web server endpoint, for example http://localhost:8085/data.json.
+Optionally filter by sensor type (comma-separated) to limit how many entities are created.</value>
+  </data>
+  <data name="SensorsMod_LblSetting1_LibreHardwareMonitorUrl" xml:space="preserve">
+    <value>Endpoint URL</value>
+  </data>
+  <data name="SensorsMod_LblSetting2_LibreHardwareMonitorTypes" xml:space="preserve">
+    <value>Sensor types (comma-separated, empty for all)</value>
+  </data>
+  <data name="SensorsMod_BtnTest_LibreHardwareMonitor" xml:space="preserve">
+    <value>Test endpoint</value>
+  </data>
+  <data name="SensorsMod_TestLibreHardwareMonitor_MessageBox1" xml:space="preserve">
+    <value>Enter an endpoint URL first.</value>
+  </data>
+  <data name="SensorsMod_TestLibreHardwareMonitor_MessageBox2" xml:space="preserve">
+    <value>Endpoint reached, sensors found: {0}</value>
+  </data>
+  <data name="SensorsMod_TestLibreHardwareMonitor_MessageBox3" xml:space="preserve">
+    <value>The endpoint could not be queried:
+
+{0}
+ you want to open the logs folder?</value>
+  </data>
+  <data name="SensorsMod_LibreHardwareMonitorUrlInvalid" xml:space="preserve">
+    <value>Please enter a valid http:// or https:// endpoint URL!</value>
+  </data>
 </root>
