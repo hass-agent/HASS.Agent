@@ -70,7 +70,7 @@ jobs:
         #configuration: [Debug, Release]
         configuration: [Release]
 
-    runs-on: windows-2022  # For a list of available runner types, refer to
+    runs-on: windows-2025  # For a list of available runner types, refer to
                              # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
 
     env:
@@ -114,11 +114,11 @@ jobs:
     
     - name: Build & Publish HASS.Agent x64
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent\\HASS.Agent"
-      run: "dotnet publish -c Release -f net10.0-windows10.0.22621.0 -o bin\\Publish-x64\\Release\\ --no-self-contained -r win-x64 -p:Platform=x64"
+      run: "dotnet publish -c Release -f net10.0-windows10.0.26100.0 -o bin\\Publish-x64\\Release\\ --no-self-contained -r win-x64 -p:Platform=x64"
    
     - name: Build & Publish HASS.Agent.Satellite.Service x64
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent\\HASS.Agent.Satellite.Service"
-      run: "dotnet publish -c Release -f net10.0-windows10.0.22621.0 -o bin\\Publish-x64\\Release\\ --no-self-contained -r win-x64 -p:Platform=x64"
+      run: "dotnet publish -c Release -f net10.0-windows10.0.26100.0 -o bin\\Publish-x64\\Release\\ --no-self-contained -r win-x64 -p:Platform=x64"
 
     - name: Compile InnoSetup Installer - Satellite Service x64
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent.Installer"
@@ -132,11 +132,11 @@ jobs:
         
     - name: Build & Publish HASS.Agent x86
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent\\HASS.Agent"
-      run: "dotnet publish -c Release -f net10.0-windows10.0.22621.0 -o bin\\Publish-x86\\Release\\ --no-self-contained -r win-x86 -p:Platform=x86"
+      run: "dotnet publish -c Release -f net10.0-windows10.0.26100.0 -o bin\\Publish-x86\\Release\\ --no-self-contained -r win-x86 -p:Platform=x86"
    
     - name: Build & Publish HASS.Agent.Satellite.Service x86
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent\\HASS.Agent.Satellite.Service"
-      run: "dotnet publish -c Release -f net10.0-windows10.0.22621.0 -o bin\\Publish-x86\\Release\\ --no-self-contained -r win-x86 -p:Platform=x86"
+      run: "dotnet publish -c Release -f net10.0-windows10.0.26100.0 -o bin\\Publish-x86\\Release\\ --no-self-contained -r win-x86 -p:Platform=x86"
 
     - name: Compile InnoSetup Installer - Satellite Service x86
       working-directory: "D:\\a\\HASS.Agent\\HASS.Agent\\src\\HASS.Agent.Installer"
