@@ -4,7 +4,6 @@
 
 ; InnoDependencyInstaller
 ; Thanks to https://github.com/DomGries/InnoDependencyInstaller for the amazing work!
-#define public Dependency_Path_NetCoreCheck "dependencies\"
 #include "CodeDependencies.iss"
 
 ; Standard installation constants
@@ -82,7 +81,7 @@ Filename: "{sys}\timeout.exe"; Parameters: "5"; RunOnceId: Delay2; Flags:runhidd
 function InitializeSetup: Boolean;
 begin
   Dependency_ForceX86 := True;
-  Dependency_AddDotNet80Desktop;
+  Dependency_AddDotNet100Desktop;
   Result := True;
 end;
 

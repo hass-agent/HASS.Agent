@@ -29,13 +29,13 @@ public class ScreenshotSensor : AbstractSingleValueSensor
 
     private bool _screenMissing;
 
-    public ScreenshotSensor(string screenIndex = "0", int? updateInterval = null, string entityName = DefaultName, string name = DefaultName, string id = default, string advancedSettings = default) : base(entityName ?? DefaultName, name ?? null, updateInterval ?? 15, id, advancedSettings: advancedSettings)
+    public ScreenshotSensor(string screenIndex = "0", int? updateInterval = null, string entityName = DefaultName, string? name = DefaultName, string? id = null, string? advancedSettings = null) : base(entityName ?? DefaultName, name, updateInterval ?? 15, id, advancedSettings: advancedSettings)
     {
         ScreenIndex = int.TryParse(screenIndex, out var parsedScreenIndex) ? parsedScreenIndex : 0;
         Domain = "camera";
     }
 
-    public override DiscoveryConfigModel GetAutoDiscoveryConfig()
+    public override DiscoveryConfigModel? GetAutoDiscoveryConfig()
     {
         if (Variables.MqttManager == null)
             return null;
@@ -58,7 +58,7 @@ public class ScreenshotSensor : AbstractSingleValueSensor
         });
     }
 
-    public override string GetState()
+    public override string? GetState()
     {
         // ScreenIndex is configuration (it's what gets stored), so never overwrite it here:
         // a screen can be missing temporarily, e.g. while a display layout with fewer screens is active
@@ -84,7 +84,7 @@ public class ScreenshotSensor : AbstractSingleValueSensor
         return screenImage == null ? null : Convert.ToBase64String(screenImage);
     }
 
-    private byte[] CaptureScreen(Screen screen)
+    private byte[]? CaptureScreen(Screen screen)
     {
         try
         {

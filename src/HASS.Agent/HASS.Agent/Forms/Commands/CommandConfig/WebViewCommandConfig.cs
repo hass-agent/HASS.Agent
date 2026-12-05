@@ -15,7 +15,7 @@ namespace HASS.Agent.Forms.Commands.CommandConfig
         private Point _dragCursorPoint;
         private Point _dragFormPoint;
         
-        public WebViewInfo WebViewInfo { get; private set; } = null;
+        public WebViewInfo? WebViewInfo { get; private set; } = null;
 
         public WebViewCommandConfig(string webViewInfo = "")
         {
@@ -55,6 +55,11 @@ namespace HASS.Agent.Forms.Commands.CommandConfig
 
         private void SetStoredVariables()
         {
+            if (WebViewInfo == null)
+            {
+                return;
+            }
+            
             try
             {
                 TbUrl.Text = WebViewInfo.Url;

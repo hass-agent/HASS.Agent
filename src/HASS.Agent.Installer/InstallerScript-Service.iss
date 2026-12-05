@@ -4,7 +4,6 @@
 
 ; InnoDependencyInstaller
 ; Thanks to https://github.com/DomGries/InnoDependencyInstaller for the amazing work!
-#define public Dependency_Path_NetCoreCheck "dependencies\"
 #include "CodeDependencies.iss"
 
 ; Standard installation constants
@@ -18,7 +17,7 @@
 #define ServiceDescription "Satellite service for HASS.Agent: a Windows based Home Assistant client. This service processes commands and sensors without the requirement of a logged-in user."
 
 [Setup]
-ArchitecturesInstallIn64BitMode=x64
+ArchitecturesInstallIn64BitMode=x64compatible or arm64
 ;SetupMutex=Global\HASS.Agent.Setup.Satellite.Mutex,HASS.Agent.Satellite.Setup.Mutex
 AppMutex=Global\\HASS.Agent.Service.Mutex
 AppId={{4004588E-F411-41C2-ABD8-A898B0A14B93}
@@ -83,7 +82,7 @@ Filename: "{sys}\timeout.exe"; Parameters: "5"; RunOnceId: Delay2; Flags:runhidd
 function InitializeSetup: Boolean;
 begin
   Dependency_ForceX86 := False;
-  Dependency_AddDotNet80Desktop;
+  Dependency_AddDotNet100Desktop;
   Result := True;
 end;
 
