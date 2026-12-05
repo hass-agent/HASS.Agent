@@ -39,7 +39,7 @@
     <PackageReference Include="MQTTnet" Version="4.3.3.952" />
     <PackageReference Include="NAudio" Version="2.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Serilog" Version="4.4.0" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
     <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="11.0.0" />
     <PackageReference Include="System.DirectoryServices.AccountManagement" Version="11.0.0" />
     <PackageReference Include="System.Drawing.Common" Version="11.0.0" />
