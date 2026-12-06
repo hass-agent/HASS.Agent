@@ -53,7 +53,7 @@ public class NetworkSensors : AbstractMultiValueSensor
         {
             try
             {
-                if (nic == null)
+                if (!nic.Supports(NetworkInterfaceComponent.IPv4) && !nic.Supports(NetworkInterfaceComponent.IPv6)) //NOTE(Amadeo): for future ipv6 data
                     continue;
 
                 if (_useSpecificCard && nic.Id != NetworkCard)
