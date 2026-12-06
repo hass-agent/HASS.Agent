@@ -36,8 +36,9 @@ namespace HASS.Agent.MQTT
     {
         private IManagedMqttClient? _mqttClient = null;
 
-        private bool _disconnectionNotified = false;
-        private bool _connectingFailureNotified = false;
+        private DateTime? _outageSince = null;
+        private TimeSpan _outageSinceAwake;
+        private bool _outageNotified = false;
 
         private MqttStatus _status = MqttStatus.Connecting;
         private readonly object _statusLock = new();
@@ -130,126 +131,52 @@ namespace HASS.Agent.MQTT
         /// Fires when the client gets disconnected from the broker
         /// </summary>
         /// <param name="e"></param>
-        private async Task OnMqttDisconnected(MqttClientDisconnectedEventArgs arg)
+        private Task OnMqttDisconnected(MqttClientDisconnectedEventArgs arg)
         {
-            _isReady = false;
-
-            Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
-
-            var gracePeriod = Variables.AppSettings.DisconnectedGracePeriodSeconds;
-
-            // give the connection the grace period to recover
-            var runningTimer = Stopwatch.StartNew();
-            while (runningTimer.Elapsed.TotalSeconds < gracePeriod)
+            if (Variables.ShuttingDown)
             {
-                await Task.Delay(TimeSpan.FromSeconds(5));
-
-                if (IsConnected())
+                lock (_statusLock)
                 {
-                    _isReady = true;
-
-                    if (_status == MqttStatus.Connected)
-                        return;
-
-                    _status = MqttStatus.Connected;
-                    Variables.MainForm?.SetMqttStatus(ComponentStatus.Ok);
-                    Log.Information("[MQTT] Reconnected from disconnection");
-
-                    return;
+                    _status = MqttStatus.Disconnected;
                 }
 
-                if (Variables.AppSettings.MqttIgnoreGracePeriod)
-                {
-                    var lastResumed = SystemStateManager.LastEventOccurrence.TryGetValue(SystemStateEvent.Resume, out var lastResumeEventDate);
-                    if (lastResumed && DateTime.Now < lastResumeEventDate.AddSeconds(gracePeriod))
-                    {
-                        Log.Information("[MQTT] System resumed less than {gracePeriod} seconds ago, ignoring grace period on disconnection");
-                        break;
-                    }
-                }
+                Variables.MainForm?.SetMqttStatus(ComponentStatus.Stopped);
+
+                return Task.CompletedTask;
             }
 
-            // nope, call it - unless we reconnected after the last check: then OnMqttConnected
-            // has already set the status, and overwriting it would leave us 'disconnected' for good
-            lock (_statusLock)
+            // failed connection attempts end up here as well
+            if (arg.ClientWasConnected)
+                Log.Warning("[MQTT] Disconnected: {reason}", arg.Reason.ToString());
+
+            if (!OutageDue(MqttStatus.Disconnected, out var waiting))
             {
-                if (IsConnected())
-                {
-                    _isReady = true;
+                if (waiting)
+                    Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
 
-                    return;
-                }
-
-                _status = MqttStatus.Disconnected;
+                return Task.CompletedTask;
             }
-            
+
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Stopped);
-
-            // log if we're not shutting down, but only once
-            if (Variables.ShuttingDown || _disconnectionNotified)
-                return;
-
-            _disconnectionNotified = true;
-
             Variables.MainForm?.ShowToolTip(Languages.MqttManager_ToolTip_Disconnected, true);
-            Log.Warning("[MQTT] Disconnected: {reason}", arg.Reason.ToString());
+
+            return Task.CompletedTask;
         }
 
         /// <summary>
         /// Fires when connecting to the broker failed
         /// </summary>
-        private async Task OnMqttConnectionFailed(ConnectingFailedEventArgs arg)
+        private Task OnMqttConnectionFailed(ConnectingFailedEventArgs arg)
         {
-            Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
-
-            var gracePeriod = Variables.AppSettings.DisconnectedGracePeriodSeconds;
-
-            // give the connection the grace period to recover
-            var runningTimer = Stopwatch.StartNew();
-            while (runningTimer.Elapsed.TotalSeconds < gracePeriod)
+            if (!OutageDue(MqttStatus.Error, out var waiting))
             {
-                await Task.Delay(TimeSpan.FromSeconds(5));
+                if (waiting)
+                    Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
 
-                if (IsConnected())
-                {
-                    // recovered
-                    if (_status == MqttStatus.Connected)
-                        return;
-
-                    _status = MqttStatus.Connected;
-                    Variables.MainForm?.SetMqttStatus(ComponentStatus.Ok);
-                    Log.Information("[MQTT] Reconnected from failed connection");
-
-                    return;
-                }
-
-                if (Variables.AppSettings.MqttIgnoreGracePeriod)
-                {
-                    var lastResumed = SystemStateManager.LastEventOccurrence.TryGetValue(SystemStateEvent.Resume, out var lastResumeEventDate);
-                    if (lastResumed && DateTime.Now < lastResumeEventDate.AddSeconds(gracePeriod))
-                    {
-                        Log.Information("[MQTT] System resumed more than {gracePeriod} seconds ago, ignoring grace period on connection failed");
-                        break;
-                    }
-                }
+                return Task.CompletedTask;
             }
 
-            // nope, call it - unless we connected after the last check (see OnMqttDisconnected)
-            lock (_statusLock)
-            {
-                if (IsConnected())
-                    return;
-
-                _status = MqttStatus.Error;
-            }
-            
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Failed);
-
-            // log only once
-            if (_connectingFailureNotified)
-                return;
-
-            _connectingFailureNotified = true;
 
             var excMsg = arg.Exception.ToString();
             if (excMsg.Contains("SocketException"))
@@ -262,6 +189,67 @@ namespace HASS.Agent.MQTT
                 Log.Fatal(arg.Exception, "[MQTT] Error while connecting: {err}", arg.Exception.Message);
 
             Variables.MainForm?.ShowToolTip(Languages.MqttManager_ToolTip_ConnectionFailed, true);
+
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Returns true once per outage, when it has lasted the grace period
+        /// </summary>
+        private bool OutageDue(MqttStatus failedStatus, out bool waiting)
+        {
+            waiting = false;
+
+            lock (_statusLock)
+            {
+                if (IsConnected() || _outageNotified)
+                    return false;
+
+                var now = DateTime.Now;
+                var awake = AwakeTime();
+                if (_outageSince == null)
+                {
+                    _outageSince = now;
+                    _outageSinceAwake = awake;
+                }
+
+                // don't count sleep, and in case of modern standby start over at resume
+                var gracePeriod = TimeSpan.FromSeconds(Variables.AppSettings.DisconnectedGracePeriodSeconds);
+                var resumed = SystemStateManager.LastEventOccurrence.TryGetValue(SystemStateEvent.Resume, out var lastResume);
+                var resumedDuringOutage = resumed && lastResume > _outageSince.Value;
+
+                var due = awake - _outageSinceAwake >= gracePeriod &&
+                          (!resumedDuringOutage || now - lastResume >= gracePeriod);
+                if (!due && Variables.AppSettings.MqttIgnoreGracePeriod && resumed && now < lastResume + gracePeriod)
+                {
+                    Log.Information("[MQTT] System resumed less than {gracePeriod} seconds ago, ignoring grace period", gracePeriod.TotalSeconds);
+                    due = true;
+                }
+
+                if (!due)
+                {
+                    _status = MqttStatus.Connecting;
+                    waiting = true;
+
+                    return false;
+                }
+
+                _status = failedStatus;
+                _outageNotified = true;
+
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Returns the time awake, excluding sleep and hibernation
+        /// </summary>
+        private static TimeSpan AwakeTime()
+        {
+            // 100 ns units, same as TimeSpan ticks
+            return NativeMethods.QueryUnbiasedInterruptTime(out var unbiasedTime)
+                ? TimeSpan.FromTicks((long)unbiasedTime)
+                : TimeSpan.FromMilliseconds(Environment.TickCount64);
         }
 
         private Task OnMqttConnected(MqttClientConnectedEventArgs arg)
@@ -269,14 +257,12 @@ namespace HASS.Agent.MQTT
             lock (_statusLock)
             {
                 _status = MqttStatus.Connected;
+                _outageSince = null;
+                _outageNotified = false;
             }
             
             Variables.MainForm?.SetMqttStatus(ComponentStatus.Ok);
             Log.Information("[MQTT] Connected");
-
-            // reset error notifications 
-            _disconnectionNotified = false;
-            _connectingFailureNotified = false;
 
             return Task.CompletedTask;
         }
@@ -311,8 +297,8 @@ namespace HASS.Agent.MQTT
                 }
                 
                 Variables.MainForm?.SetMqttStatus(ComponentStatus.Connecting);
-                _disconnectionNotified = false;
-                _connectingFailureNotified = false;
+                _outageSince = null;
+                _outageNotified = false;
 
                 Log.Information("[MQTT] Initializing ..");
                 Initialize();
