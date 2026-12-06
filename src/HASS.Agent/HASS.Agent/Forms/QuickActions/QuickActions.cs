@@ -89,28 +89,18 @@ namespace HASS.Agent.Forms.QuickActions
 
             PnlActions.CellBorderStyle = TableLayoutPanelCellBorderStyle.None;
 
-            for (var c = 0; c <= _columns; c++)
+            // size every cell to its control, which is already scaled to the monitor's DPI
+            PnlActions.ColumnStyles.Clear();
+            for (var c = 0; c < _columns; c++)
             {
-                PnlActions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 152));
+                PnlActions.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             }
 
-            for (var r = 0; r <= _columns; r++)
+            PnlActions.RowStyles.Clear();
+            for (var r = 0; r < _rows; r++)
             {
-                PnlActions.RowStyles.Add(new RowStyle(SizeType.Absolute, 255));
+                PnlActions.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             }
-
-            // resize window
-            Width = 152 * columns + 20;
-            Height = 255 * rows + 30;
-
-            if (columns > 1)
-                Width += 5 * (columns - 1);
-            if (rows > 1)
-                Height += 5 * (rows - 1);
-
-            var scalingFactor = HelperFunctions.GetScalingFactors();
-            Width = (int)(Width * scalingFactor.dpiScalingFactor);
-            Height = (int)(Height * scalingFactor.dpiScalingFactor);
 
             // add the quickactions as controls
             var currentColumn = 0;
@@ -157,6 +147,27 @@ namespace HASS.Agent.Forms.QuickActions
                         currentRow++;
                 }
             }
+
+            FitWindowToContent();
+        }
+
+        /// <summary>
+        /// Sizes the window to the laid-out quick actions, limited to the working area of the screen it opens on
+        /// </summary>
+        private void FitWindowToContent()
+        {
+            // center first, so the working area is the one of the screen the window opens on
+            CenterToScreen();
+
+            var content = PnlActions.GetPreferredSize(Size.Empty);
+            var frame = Size - ClientSize;
+            var workingArea = Screen.FromControl(this).WorkingArea;
+
+            var maxClient = new Size(workingArea.Width - frame.Width, workingArea.Height - frame.Height);
+            ClientSize = new Size(Math.Min(content.Width, maxClient.Width), Math.Min(content.Height, maxClient.Height));
+
+            // scrollbars appear only when the screen can't hold all quick actions
+            PnlActions.AutoScroll = true;
         }
 
         private void QuickActionItemMouseEnter(object? sender, EventArgs e)
