@@ -16,6 +16,7 @@ namespace HASS.Agent.Controls
     {
         private readonly QuickAction _quickAction;
         private readonly QuickActions _quickActionsForm;
+        private bool _isOn;
 
         /// <summary>
         /// Requires a QuickAction object, and a reference to the QuickActions form
@@ -65,6 +66,34 @@ namespace HASS.Agent.Controls
                 HassDomain.HASSAgentCommands => Properties.Resources.logo_256,
                 _ => Properties.Resources.hass_avatar
             };
+
+            if (_quickAction.Action == HassAction.Toggle && _quickAction.Domain != HassDomain.HASSAgentCommands)
+                _ = ShowCurrentStateAsync();
+        }
+
+        /// <summary>
+        /// Adds the entity's current state to the action label, so a toggle shows what it will change
+        /// </summary>
+        private async Task ShowCurrentStateAsync()
+        {
+            var state = await HassApiManager.GetEntityStateAsync(_quickAction.ToHassEntity());
+            if (string.IsNullOrEmpty(state) || IsDisposed)
+                return;
+
+            LblAction.Text = $"[TOGGLE: {state.ToUpper()}]";
+            _isOn = HassApiManager.IsOnState(state);
+            SetActionColor();
+        }
+
+        /// <summary>
+        /// Colors the action label green when the entity is on, in a shade readable on the tile's current background
+        /// </summary>
+        private void SetActionColor()
+        {
+            if (!_isOn)
+                LblAction.ForeColor = Color.DarkGray;
+            else
+                LblAction.ForeColor = BackColor.GetBrightness() > 0.5f ? Color.FromArgb(32, 112, 68) : Color.MediumSpringGreen;
         }
 
         /// <summary>
@@ -113,6 +142,7 @@ namespace HASS.Agent.Controls
 
                 BackColor = Color.FromArgb(241, 241, 241);
                 LblEntity.ForeColor = Color.FromArgb(45, 45, 48);
+                SetActionColor();
             }
             catch (Exception ex)
             {
@@ -129,6 +159,7 @@ namespace HASS.Agent.Controls
             {
                 BackColor = Color.FromArgb(45, 45, 48);
                 LblEntity.ForeColor = Color.FromArgb(241, 241, 241);
+                SetActionColor();
             }
             catch (Exception ex)
             {
