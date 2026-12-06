@@ -17,7 +17,7 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// </summary>
         /// <value></value>
         [Newtonsoft.Json.JsonIgnore]
-        public string Domain { get; set; }
+        public string? Domain { get; set; }
 
         public string? Availability_topic { get; set; }
 
@@ -32,7 +32,7 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// </summary>
         /// <value></value>
         [JsonIgnore]
-        public string EntityName { get; set; } = string.Empty;
+        public string? EntityName { get; set; }
 
         /// <summary>
         /// (Optional) The friendly name of the MQTT entity. Defaults to its name.
@@ -44,7 +44,7 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// The MQTT topic subscribed to receive entity values.
         /// </summary>
         /// <value></value>
-        public string State_topic { get; set; } = string.Empty;
+        public string? State_topic { get; set; }
 
         protected DiscoveryConfigModel(string domain)
         {
@@ -64,13 +64,13 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) The type/class of the sensor to set the icon in the frontend. See https://www.home-assistant.io/integrations/sensor/#device-class for options.
         /// </summary>
         /// <value></value>
-        public string Device_class { get; set; } = string.Empty;
+        public string? Device_class { get; set; }
 
         /// <summary>
         /// (Optional) The state class of the sensor. See https://developers.home-assistant.io/docs/core/entity/sensor/#available-state-classes for options.
         /// </summary>
         /// <value></value>
-        public string State_class { get; set; } = string.Empty;
+        public string? State_class { get; set; }
 
         /// <summary>
         /// (Optional) Defines the number of seconds after the sensor’s state expires, if it’s not updated. After expiry, the sensor’s state becomes unavailable. Defaults to 0 in hass.
@@ -88,31 +88,31 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) The icon for the sensor.
         /// </summary>
         /// <value></value>
-        public string Icon { get; set; } = string.Empty;
+        public string? Icon { get; set; }
 
         /// <summary>
         /// (Optional) Defines a template to extract the JSON dictionary from messages received on the json_attributes_topic.
         /// </summary>
         /// <value></value>
-        public string Json_attributes_template { get; set; } = string.Empty;
+        public string? Json_attributes_template { get; set; }
 
         /// <summary>
         /// (Optional) The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Implies force_update of the current sensor state when a message is received on this topic.
         /// </summary>
         /// <value></value>
-        public string Json_attributes_topic { get; set; } = string.Empty;
+        public string? Json_attributes_topic { get; set; }
 
         /// <summary>
         /// (Optional) The payload that represents the available state.
         /// </summary>
         /// <value></value>
-        public string Payload_available { get; set; } = string.Empty;
+        public string? Payload_available { get; set; }
 
         /// <summary>
         /// (Optional) The payload that represents the unavailable state.
         /// </summary>
         /// <value></value>
-        public string Payload_not_available { get; set; } = string.Empty;
+        public string? Payload_not_available { get; set; }
 
         /// <summary>
         /// (Optional) The maximum QoS level of the state topic.
@@ -124,9 +124,9 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) An ID that uniquely identifies this sensor. If two sensors have the same unique ID, Home Assistant will raise an exception.
         /// </summary>
         /// <value></value>
-        public string Unique_id { get; set; } = string.Empty;
+        public string? Unique_id { get; set; }
 
-        private string _objectId = string.Empty;
+        private string? _objectId = string.Empty;
 
         /// <summary>
         /// (Optional) An ID that will be used by Home Assistant to generate the entity ID.
@@ -134,22 +134,19 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// If not provided and sensor name already includes the device name, will return the sensor name.
         /// </summary>
         /// <value></value>
-        public string Object_id
+        public string? Object_id
         {
             get
             {
-                if (Device == null)
-                    return string.Empty;
-                
                 if (!string.IsNullOrEmpty(_objectId))
                     return _objectId;
 
                 // backward compatibility with HASS.Agent and HA versions below 2023.8 where device name was part of the entity ID
                 // will not mess with the "Home Assistant entity ID" if user already has their own naming convention with device ID included
-                if (!string.IsNullOrWhiteSpace(Device.Name) && EntityName.Contains(Device.Name))
+                if (Device != null && !string.IsNullOrWhiteSpace(Device.Name) && EntityName?.Contains(Device.Name) == true)
                     return EntityName;
 
-                return $"{Device.Name}_{EntityName}";
+                return $"{Device?.Name ?? "FNDN"}_{EntityName}";
             }
 
             set => _objectId = value;
@@ -171,13 +168,13 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) Defines the units of measurement of the sensor, if any.
         /// </summary>
         /// <value></value>
-        public string Unit_of_measurement { get; set; } = string.Empty;
+        public string? Unit_of_measurement { get; set; }
 
         /// <summary>
         /// (Optional) Defines a template to extract the value.
         /// </summary>
         /// <value></value>
-        public string Value_template { get; set; } = string.Empty;
+        public string? Value_template { get; set; }
 
         public SensorDiscoveryConfigModel(string domain) : base(domain) { }
     }
@@ -188,12 +185,12 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// <summary>
         /// Messages published to this topic need to contain full contents of an image
         /// </summary>
-        public string Topic { get; set; } = string.Empty;
+        public string? Topic { get; set; }
 
         /// <summary>
         /// (Optional) The encoding of the image payloads received.
         /// </summary>
-        public string Image_encoding { get; set; } = string.Empty;
+        public string? Image_encoding { get; set; }
 
         public CameraSensorDiscoveryConfigModel(string domain) : base(domain) { }
     }
@@ -202,22 +199,28 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
     public class CommandDiscoveryConfigModel : DiscoveryConfigModel
     {
         /// <summary>
+        /// (Optional) The MQTT topic subscribed to receive availability (online/offline) updates.
+        /// </summary>
+        /// <value></value>
+        public string? Availability_topic { get; set; }
+
+        /// <summary>
         /// (Optional) The MQTT topic to set the command
         /// </summary>
         /// <value></value>
-        public string Command_topic { get; set; } = string.Empty;
+        public string? Command_topic { get; set; }
 
         /// <summary>
         /// (Optional) The MQTT topic to set the action
         /// </summary>
         /// <value></value>
-        public string Action_topic { get; set; } = string.Empty;
+        public string? Action_topic { get; set; }
 
         /// <summary>
         /// (Optional) The type/class of the command to set the icon in the frontend. See https://www.home-assistant.io/integrations/sensor/#device-class for options.
         /// </summary>
         /// <value></value>
-        public string Device_class { get; set; } = string.Empty;
+        public string? Device_class { get; set; }
 
         /// <summary>
         /// Sends update events even if the value hasn’t changed. Useful if you want to have meaningful value graphs in history.
@@ -229,31 +232,31 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) The icon for the command.
         /// </summary>
         /// <value></value>
-        public string Icon { get; set; } = string.Empty;
+        public string? Icon { get; set; }
 
         /// <summary>
         /// (Optional) Defines a template to extract the JSON dictionary from messages received on the json_attributes_topic.
         /// </summary>
         /// <value></value>
-        public string Json_attributes_template { get; set; } = string.Empty;
+        public string? Json_attributes_template { get; set; }
 
         /// <summary>
         /// (Optional) The MQTT topic subscribed to receive a JSON dictionary payload and then set as command attributes. Implies force_update of the current command state when a message is received on this topic.
         /// </summary>
         /// <value></value>
-        public string Json_attributes_topic { get; set; } = string.Empty;
+        public string? Json_attributes_topic { get; set; }
 
         /// <summary>
         /// (Optional) The payload that represents the available state.
         /// </summary>
         /// <value></value>
-        public string Payload_available { get; set; } = string.Empty;
+        public string? Payload_available { get; set; }
 
         /// <summary>
         /// (Optional) The payload that represents the unavailable state.
         /// </summary>
         /// <value></value>
-        public string Payload_not_available { get; set; } = string.Empty;
+        public string? Payload_not_available { get; set; }
 
         /// <summary>
         /// (Optional) The maximum QoS level of the state topic.
@@ -265,9 +268,9 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) An ID that uniquely identifies this command. If two sensors have the same unique ID, Home Assistant will raise an exception.
         /// </summary>
         /// <value></value>
-        public string Unique_id { get; set; } = string.Empty;
+        public string? Unique_id { get; set; }
 
-        private string _objectId = string.Empty;
+        private string? _objectId = string.Empty;
 
         /// <summary>
         /// (Optional) An ID that will be used by Home Assistant to generate the entity ID.
@@ -275,22 +278,19 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// If not provided and sensor name already includes the device name, will return the sensor name.
         /// </summary>
         /// <value></value>
-        public string Object_id
+        public string? Object_id
         {
             get
             {
-                if(Device == null)
-                    return string.Empty;
-                
                 if (!string.IsNullOrEmpty(_objectId))
                     return _objectId;
 
                 // backward compatibility with HASS.Agent and HA versions below 2023.8 where device name was part of the entity ID
                 // will not mess with the "Home Assistant entity ID" if user already has their own naming convention with device ID included
-                if (!string.IsNullOrWhiteSpace(Device.Name) && EntityName.Contains(Device.Name))
+                if (Device != null && !string.IsNullOrWhiteSpace(Device.Name) && EntityName?.Contains(Device.Name) == true)
                     return EntityName;
 
-                return $"{Device.Name}_{EntityName}";
+                return $"{Device?.Name ?? "FNDN"}_{EntityName}";
             }
 
             set => _objectId = value;
@@ -312,7 +312,7 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) Defines a template to extract the value.
         /// </summary>
         /// <value></value>
-        public string Value_template { get; set; }  = string.Empty;
+        public string? Value_template { get; set; }
 
         public CommandDiscoveryConfigModel(string domain) : base(domain) { }
     }
@@ -333,19 +333,19 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) An Id to identify the device. For example a serial number.
         /// </summary>
         /// <value></value>
-        public string Identifiers { get; set; } = string.Empty;
+        public string? Identifiers { get; set; }
 
         /// <summary>
         /// (Optional) The manufacturer of the device.
         /// </summary>
         /// <value></value>
-        public string Manufacturer { get; set; } = string.Empty;
+        public string? Manufacturer { get; set; }
 
         /// <summary>
         /// (Optional) The model of the device.
         /// </summary>
         /// <value></value>
-        public string Model { get; set; } = string.Empty;
+        public string? Model { get; set; }
 
         /// <summary>
         /// (Optional) The name of the device.
@@ -357,12 +357,12 @@ namespace HASS.Agent.Shared.Models.HomeAssistant
         /// (Optional) The firmware version of the device.
         /// </summary>
         /// <value></value>
-        public string Sw_version { get; set; } = string.Empty;
+        public string? Sw_version { get; set; }
 
         /// <summary>
         /// (Optional) Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.
         /// </summary>
         /// <value></value>
-        public string Via_device { get; set; } = string.Empty;
+        public string? Via_device { get; set; }
     }
 }
