@@ -450,6 +450,37 @@ namespace HASS.Agent.HomeAssistant
         }
 
         /// <summary>
+        /// Whether a toggle action treats this state as on, and will turn the entity off
+        /// </summary>
+        /// <param name="state"></param>
+        /// <returns></returns>
+        internal static bool IsOnState(string state) => OnStates.Contains(state);
+
+        /// <summary>
+        /// Gets the entity's current state, or null when it can't be fetched
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        internal static async Task<string?> GetEntityStateAsync(HassEntity entity)
+        {
+            if (_statesClient == null || string.IsNullOrEmpty(entity.Entity))
+                return null;
+
+            var fullEntity = $"{entity.Domain.GetCategory()}.{entity.Entity.ToLower()}";
+
+            try
+            {
+                var state = await _statesClient.GetState(fullEntity);
+                return state?.State;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[HASS_API] [{entity}] Unable to fetch state: {err}", fullEntity, ex.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
         /// Executes the desired action on the entity
         /// </summary>
         /// <param name="entity"></param>
