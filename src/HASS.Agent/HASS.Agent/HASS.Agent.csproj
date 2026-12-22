@@ -182,7 +182,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigExternalTools.sv.resx">
       <DependentUpon>ConfigExternalTools.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigExternalTools.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigExternalTools.zh-Hans-CN.resx">
       <DependentUpon>ConfigExternalTools.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigGeneral - Copy.de.resx">
@@ -251,7 +251,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigGeneral.sv.resx">
       <DependentUpon>ConfigGeneral.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigGeneral.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigGeneral.zh-Hans-CN.resx">
        <DependentUpon>ConfigGeneral.resx</DependentUpon>
     </EmbeddedResource>      
     <EmbeddedResource Update="Controls\Configuration\ConfigHomeAssistantApi.de.resx">
@@ -287,7 +287,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigHomeAssistantApi.sv.resx">
       <DependentUpon>ConfigHomeAssistantApi.resx</DependentUpon>
     </EmbeddedResource>
-	<EmbeddedResource Update="Controls\Configuration\ConfigHomeAssistantApi.zh-CN.resx">
+	<EmbeddedResource Update="Controls\Configuration\ConfigHomeAssistantApi.zh-Hans-CN.resx">
       <DependentUpon>ConfigHomeAssistantApi.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigHotKey.de.resx">
@@ -323,7 +323,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigHotKey.sv.resx">
       <DependentUpon>ConfigHotKey.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigHotKey.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigHotKey.zh-Hans-CN.resx">
       <DependentUpon>ConfigHotKey.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigLocalApi.de.resx">
@@ -350,7 +350,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigLocalApi.sv.resx">
       <DependentUpon>ConfigLocalApi.resx</DependentUpon>
     </EmbeddedResource>
-	<EmbeddedResource Update="Controls\Configuration\ConfigLocalApi.zh-CN.resx">
+	<EmbeddedResource Update="Controls\Configuration\ConfigLocalApi.zh-Hans-CN.resx">
       <DependentUpon>ConfigLocalApi.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigLocalStorage.de.resx">
@@ -386,7 +386,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigLocalStorage.sv.resx">
       <DependentUpon>ConfigLocalStorage.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigLocalStorage.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigLocalStorage.zh-Hans-CN.resx">
       <DependentUpon>ConfigLocalStorage.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigLogging - Copy.en.resx">
@@ -431,7 +431,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigLogging.sv.resx">
       <DependentUpon>ConfigLogging.resx</DependentUpon>
     </EmbeddedResource>
-	<EmbeddedResource Update="Controls\Configuration\ConfigLogging.zh-CN.resx">
+	<EmbeddedResource Update="Controls\Configuration\ConfigLogging.zh-Hans-CN.resx">
       <DependentUpon>ConfigLogging.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigMediaPlayer.de.resx">
@@ -458,7 +458,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigMediaPlayer.sv.resx">
       <DependentUpon>ConfigMediaPlayer.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigMediaPlayer.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigMediaPlayer.zh-Hans-CN.resx">
       <DependentUpon>ConfigMediaPlayer.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigMqtt.de.resx">
@@ -494,7 +494,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigMqtt.sv.resx">
       <DependentUpon>ConfigMqtt.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigMqtt.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigMqtt.zh-Hans-CN.resx">
       <DependentUpon>ConfigMqtt.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigNotifications - Copy %282%29.en.resx">
@@ -557,7 +557,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigNotifications.sv.resx">
       <DependentUpon>ConfigNotifications.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigNotifications.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigNotifications.zh-Hans-CN.resx">
       <DependentUpon>ConfigNotifications.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigService.de.resx">
@@ -593,7 +593,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigService.sv.resx">
       <DependentUpon>ConfigService.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigService.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigService.zh-Hans-CN.resx">
       <DependentUpon>ConfigService.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigStartup.de.resx">
@@ -629,7 +629,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigStartup.sv.resx">
       <DependentUpon>ConfigStartup.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigStartup.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigStartup.zh-Hans-CN.resx">
       <DependentUpon>ConfigStartup.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigTrayIcon.de.resx">
@@ -656,7 +656,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigTrayIcon.sv.resx">
       <DependentUpon>ConfigTrayIcon.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigTrayIcon.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigTrayIcon.zh-Hans-CN.resx">
       <DependentUpon>ConfigTrayIcon.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Configuration\ConfigUpdates.de.resx">
@@ -692,7 +692,7 @@
     <EmbeddedResource Update="Controls\Configuration\ConfigUpdates.sv.resx">
       <DependentUpon>ConfigUpdates.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Configuration\ConfigUpdates.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Configuration\ConfigUpdates.zh-Hans-CN.resx">
       <DependentUpon>ConfigUpdates.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-1-Welcome.de.resx">
@@ -728,7 +728,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-1-Welcome.sv.resx">
       <DependentUpon>Onboarding-1-Welcome.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-1-Welcome.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-1-Welcome.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-1-Welcome.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-2-Startup.de.resx">
@@ -764,7 +764,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-2-Startup.sv.resx">
       <DependentUpon>Onboarding-2-Startup.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-2-Startup.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-2-Startup.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-2-Startup.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.fr.resx">
@@ -779,7 +779,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.sv.resx">
       <DependentUpon>Onboarding-3-API.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-3-API.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.fr.resx">
@@ -794,7 +794,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.sv.resx">
       <DependentUpon>Onboarding-4-MQTT.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-4-MQTT.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.de.resx">
@@ -824,7 +824,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.sl.resx">
       <DependentUpon>Onboarding-5-Integrations.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-5-Integrations.resx</DependentUpon>
     </EmbeddedResource>	
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.de.resx">
@@ -848,7 +848,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.sl.resx">
       <DependentUpon>Onboarding-3-API.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-3-API.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-3-API.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.de.resx">
@@ -872,7 +872,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.sl.resx">
       <DependentUpon>Onboarding-4-MQTT.resx</DependentUpon>
     </EmbeddedResource>
-	<EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.zh-CN.resx">
+	<EmbeddedResource Update="Controls\Onboarding\Onboarding-4-MQTT.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-4-MQTT.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.tr.resx">
@@ -881,7 +881,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.sv.resx">
       <DependentUpon>Onboarding-5-Integrations.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-5-Integrations.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-5-Integrations.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-6-HotKey.de.resx">
@@ -917,7 +917,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-6-HotKey.sv.resx">
       <DependentUpon>Onboarding-6-HotKey.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-6-HotKey.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-6-HotKey.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-6-HotKey.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-7-Updates.de.resx">
@@ -953,7 +953,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-7-Updates.sv.resx">
       <DependentUpon>Onboarding-7-Updates.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-7-Updates.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-7-Updates.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-7-Updates.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-8-Done.de.resx">
@@ -989,7 +989,7 @@
     <EmbeddedResource Update="Controls\Onboarding\Onboarding-8-Done.sv.resx">
       <DependentUpon>Onboarding-8-Done.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Onboarding\Onboarding-8-Done.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Onboarding\Onboarding-8-Done.zh-Hans-CN.resx">
       <DependentUpon>Onboarding-8-Done.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\QuickActionControl.de.resx">
@@ -1025,7 +1025,7 @@
     <EmbeddedResource Update="Controls\QuickActionControl.sv.resx">
       <DependentUpon>QuickActionControl.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\QuickActionControl.zh-CN.resx">
+    <EmbeddedResource Update="Controls\QuickActionControl.zh-Hans-CN.resx">
       <DependentUpon>QuickActionControl.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Service\ServiceCommands.de.resx">
@@ -1061,7 +1061,7 @@
     <EmbeddedResource Update="Controls\Service\ServiceCommands.sv.resx">
       <DependentUpon>ServiceCommands.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Service\ServiceCommands.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Service\ServiceCommands.zh-Hans-CN.resx">
       <DependentUpon>ServiceCommands.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Service\ServiceConnect.de.resx">
@@ -1097,7 +1097,7 @@
     <EmbeddedResource Update="Controls\Service\ServiceConnect.sv.resx">
       <DependentUpon>ServiceConnect.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Service\ServiceConnect.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Service\ServiceConnect.zh-Hans-CN.resx">
       <DependentUpon>ServiceConnect.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Service\ServiceGeneral.de.resx">
@@ -1133,7 +1133,7 @@
     <EmbeddedResource Update="Controls\Service\ServiceGeneral.sv.resx">
       <DependentUpon>ServiceGeneral.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Service\ServiceGeneral.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Service\ServiceGeneral.zh-Hans-CN.resx">
       <DependentUpon>ServiceGeneral.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Service\ServiceMQTT.de.resx">
@@ -1169,7 +1169,7 @@
     <EmbeddedResource Update="Controls\Service\ServiceMQTT.sv.resx">
       <DependentUpon>ServiceMQTT.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Service\ServiceMQTT.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Service\ServiceMQTT.zh-Hans-CN.resx">
       <DependentUpon>ServiceMQTT.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Controls\Service\ServiceSensors.de.resx">
@@ -1205,7 +1205,7 @@
     <EmbeddedResource Update="Controls\Service\ServiceSensors.sv.resx">
       <DependentUpon>ServiceSensors.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Controls\Service\ServiceSensors.zh-CN.resx">
+    <EmbeddedResource Update="Controls\Service\ServiceSensors.zh-Hans-CN.resx">
       <DependentUpon>ServiceSensors.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\About - Copy.de.resx">
@@ -1262,7 +1262,7 @@
     <EmbeddedResource Update="Forms\About.sv.resx">
       <DependentUpon>About.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\About.zh-CN.resx">
+    <EmbeddedResource Update="Forms\About.zh-Hans-CN.resx">
       <DependentUpon>About.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\CompatibilityTask.de.resx">
@@ -1298,7 +1298,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\CompatibilityTask.sv.resx">
       <DependentUpon>CompatibilityTask.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\CompatibilityTask.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\CompatibilityTask.zh-Hans-CN.resx">
       <DependentUpon>CompatibilityTask.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\PortReservation.de.resx">
@@ -1334,7 +1334,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\PortReservation.sv.resx">
       <DependentUpon>PortReservation.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\PortReservation.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\PortReservation.zh-Hans-CN.resx">
       <DependentUpon>PortReservation.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\PostUpdate.de.resx">
@@ -1370,7 +1370,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\PostUpdate.sv.resx">
       <DependentUpon>PostUpdate.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\PostUpdate.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\PostUpdate.zh-Hans-CN.resx">
       <DependentUpon>PostUpdate.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\Restart.de.resx">
@@ -1406,7 +1406,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\Restart.sv.resx">
       <DependentUpon>Restart.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\Restart.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\Restart.zh-Hans-CN.resx">
       <DependentUpon>Restart.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\ServiceReinstall.de.resx">
@@ -1442,7 +1442,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\ServiceReinstall.sv.resx">
       <DependentUpon>ServiceReinstall.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\ServiceReinstall.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\ServiceReinstall.zh-Hans-CN.resx">
       <DependentUpon>ServiceReinstall.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ChildApplications\ServiceSetState.de.resx">
@@ -1478,7 +1478,7 @@
     <EmbeddedResource Update="Forms\ChildApplications\ServiceSetState.sv.resx">
       <DependentUpon>ServiceSetState.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ChildApplications\ServiceSetState.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ChildApplications\ServiceSetState.zh-Hans-CN.resx">
       <DependentUpon>ServiceSetState.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Commands\CommandConfig\CommandMqttTopic.de.resx">
@@ -1505,7 +1505,7 @@
     <EmbeddedResource Update="Forms\Commands\CommandConfig\CommandMqttTopic.sv.resx">
       <DependentUpon>CommandMqttTopic.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Commands\CommandConfig\CommandMqttTopic.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Commands\CommandConfig\CommandMqttTopic.zh-Hans-CN.resx">
       <DependentUpon>CommandMqttTopic.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Commands\CommandConfig\WebViewCommandConfig.de.resx">
@@ -1532,7 +1532,7 @@
     <EmbeddedResource Update="Forms\Commands\CommandConfig\WebViewCommandConfig.sv.resx">
       <DependentUpon>WebViewCommandConfig.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Commands\CommandConfig\WebViewCommandConfig.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Commands\CommandConfig\WebViewCommandConfig.zh-Hans-CN.resx">
       <DependentUpon>WebViewCommandConfig.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Commands\CommandsConfig.de.resx">
@@ -1568,7 +1568,7 @@
     <EmbeddedResource Update="Forms\Commands\CommandsConfig.sv.resx">
       <DependentUpon>CommandsConfig.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Commands\CommandsConfig.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Commands\CommandsConfig.zh-Hans-CN.resx">
       <DependentUpon>CommandsConfig.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Commands\CommandsMod.de.resx">
@@ -1604,7 +1604,7 @@
     <EmbeddedResource Update="Forms\Commands\CommandsMod.sv.resx">
       <DependentUpon>CommandsMod.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Commands\CommandsMod.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Commands\CommandsMod.zh-Hans-CN.resx">
       <DependentUpon>CommandsMod.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Configuration.de.resx">
@@ -1640,7 +1640,7 @@
     <EmbeddedResource Update="Forms\Configuration.sv.resx">
       <DependentUpon>Configuration.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Configuration.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Configuration.zh-Hans-CN.resx">
       <DependentUpon>Configuration.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Donate.fr.resx">
@@ -1655,7 +1655,7 @@
     <EmbeddedResource Update="Forms\Donate.sv.resx">
       <DependentUpon>Donate.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Donate.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Donate.zh-Hans-CN.resx">
       <DependentUpon>Donate.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\ExitDialog.de.resx">
@@ -1691,7 +1691,7 @@
     <EmbeddedResource Update="Forms\ExitDialog.sv.resx">
       <DependentUpon>ExitDialog.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\ExitDialog.zh-CN.resx">
+    <EmbeddedResource Update="Forms\ExitDialog.zh-Hans-CN.resx">
       <DependentUpon>ExitDialog.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Help - Copy.en.resx">
@@ -1736,7 +1736,7 @@
     <EmbeddedResource Update="Forms\Help.sv.resx">
       <DependentUpon>Help.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Help.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Help.zh-Hans-CN.resx">
       <DependentUpon>Help.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Main.de.resx">
@@ -1772,7 +1772,7 @@
     <EmbeddedResource Update="Forms\Main.sv.resx">
       <DependentUpon>Main.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Main.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Main.zh-Hans-CN.resx">
       <DependentUpon>Main.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Onboarding.de.resx">
@@ -1808,7 +1808,7 @@
     <EmbeddedResource Update="Forms\Onboarding.sv.resx">
       <DependentUpon>Onboarding.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Onboarding.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Onboarding.zh-Hans-CN.resx">
       <DependentUpon>Onboarding.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\QuickActions\QuickActions.de.resx">
@@ -1844,7 +1844,7 @@
     <EmbeddedResource Update="Forms\QuickActions\QuickActions.sv.resx">
       <DependentUpon>QuickActions.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\QuickActions\QuickActions.zh-CN.resx">
+    <EmbeddedResource Update="Forms\QuickActions\QuickActions.zh-Hans-CN.resx">
       <DependentUpon>QuickActions.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\QuickActions\QuickActionsConfig.de.resx">
@@ -1880,7 +1880,7 @@
     <EmbeddedResource Update="Forms\QuickActions\QuickActionsConfig.sv.resx">
       <DependentUpon>QuickActionsConfig.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\QuickActions\QuickActionsConfig.zh-CN.resx">
+    <EmbeddedResource Update="Forms\QuickActions\QuickActionsConfig.zh-Hans-CN.resx">
       <DependentUpon>QuickActionsConfig.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\QuickActions\QuickActionsMod.de.resx">
@@ -1916,7 +1916,7 @@
     <EmbeddedResource Update="Forms\QuickActions\QuickActionsMod.sv.resx">
       <DependentUpon>QuickActionsMod.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\QuickActions\QuickActionsMod.zh-CN.resx">
+    <EmbeddedResource Update="Forms\QuickActions\QuickActionsMod.zh-Hans-CN.resx">
       <DependentUpon>QuickActionsMod.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Sensors\SensorConfig\AdvancedSensorSettings.de.resx">
@@ -1940,7 +1940,7 @@
     <EmbeddedResource Update="Forms\Sensors\SensorConfig\AdvancedSensorSettings.sv.resx">
       <DependentUpon>AdvancedSensorSettings.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Sensors\SensorConfig\AdvancedSensorSettings.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Sensors\SensorConfig\AdvancedSensorSettings.zh-Hans-CN.resx">
       <DependentUpon>AdvancedSensorSettings.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Sensors\SensorsConfig.de.resx">
@@ -1976,7 +1976,7 @@
     <EmbeddedResource Update="Forms\Sensors\SensorsConfig.sv.resx">
       <DependentUpon>SensorsConfig.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Sensors\SensorsConfig.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Sensors\SensorsConfig.zh-Hans-CN.resx">
       <DependentUpon>SensorsConfig.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Sensors\SensorsMod.de.resx">
@@ -2012,7 +2012,7 @@
     <EmbeddedResource Update="Forms\Sensors\SensorsMod.sv.resx">
       <DependentUpon>SensorsMod.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Sensors\SensorsMod.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Sensors\SensorsMod.zh-Hans-CN.resx">
       <DependentUpon>SensorsMod.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\Service\ServiceConfig.de.resx">
@@ -2048,7 +2048,7 @@
     <EmbeddedResource Update="Forms\Service\ServiceConfig.sv.resx">
       <DependentUpon>ServiceConfig.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\Service\ServiceConfig.zh-CN.resx">
+    <EmbeddedResource Update="Forms\Service\ServiceConfig.zh-Hans-CN.resx">
       <DependentUpon>ServiceConfig.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\UpdatePending.de.resx">
@@ -2084,7 +2084,7 @@
     <EmbeddedResource Update="Forms\UpdatePending.sv.resx">
       <DependentUpon>UpdatePending.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\UpdatePending.zh-CN.resx">
+    <EmbeddedResource Update="Forms\UpdatePending.zh-Hans-CN.resx">
       <DependentUpon>UpdatePending.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Forms\WebView.de.resx">
@@ -2111,7 +2111,7 @@
     <EmbeddedResource Update="Forms\WebView.sv.resx">
       <DependentUpon>WebView.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Forms\WebView.zh-CN.resx">
+    <EmbeddedResource Update="Forms\WebView.zh-Hans-CN.resx">
       <DependentUpon>WebView.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resources.de.resx">
@@ -2151,7 +2151,7 @@
     <EmbeddedResource Update="Properties\Resources.sv.resx">
       <DependentUpon>Resources.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Properties\Resources.zh-CN.resx">
+    <EmbeddedResource Update="Properties\Resources.zh-Hans-CN.resx">
       <DependentUpon>Resources.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Localization\Languages.de.resx">
@@ -2191,7 +2191,7 @@
     <EmbeddedResource Update="Resources\Localization\Languages.sv.resx">
       <DependentUpon>Languages.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Localization\Languages.zh-CN.resx">
+    <EmbeddedResource Update="Resources\Localization\Languages.zh-Hans-CN.resx">
       <DependentUpon>Languages.resx</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>

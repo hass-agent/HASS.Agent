@@ -109,7 +109,7 @@
     <EmbeddedResource Update="Properties\Resources.sv.resx">
       <DependentUpon>Resources.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Properties\Resources.zh-CN.resx">
+    <EmbeddedResource Update="Properties\Resources.zh-Hans-CN.resx">
       <DependentUpon>Resources.resx</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Localization\Languages.de.resx">
@@ -149,7 +149,7 @@
     <EmbeddedResource Update="Resources\Localization\Languages.sv.resx">
       <DependentUpon>Languages.resx</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Localization\Languages.zh-CN.resx">
+    <EmbeddedResource Update="Resources\Localization\Languages.zh-Hans-CN.resx">
       <DependentUpon>Languages.resx</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
