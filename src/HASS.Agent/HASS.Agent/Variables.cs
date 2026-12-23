@@ -89,7 +89,12 @@ namespace HASS.Agent
         /// Internal state
         /// </summary>
         internal static bool ChildApplicationMode { get; set; } = false;
-        internal static bool ShuttingDown { get; set; } = false;
+        private static volatile bool _shuttingDown = false;
+        internal static bool ShuttingDown
+        {
+            get => _shuttingDown;
+            set => _shuttingDown = value;
+        }
         internal static bool OnboardingLaunchOnLoginKeyCreated { get; set; } = false;
         internal static bool ExtendedLogging { get; set; } = false;
         internal static LoggingLevelSwitch LevelSwitch { get; } = new();

@@ -31,7 +31,7 @@ namespace HASS.Agent.Functions
         [GeneratedRegex("^https?://")]
         private static partial Regex AbsoluteURLRegex();
 
-        private static bool _shutdownCalled = false;
+        private static int _shutdownCalled = 0;
 
         /// <summary>
         /// Initializes Syncfusion's messagebox style
@@ -141,15 +141,14 @@ namespace HASS.Agent.Functions
         /// </summary>
         internal static async Task ShutdownAsync(TimeSpan waitBeforeClosing)
         {
+            // process only once (checked before try so duplicate callers don't hit finally -> Environment.Exit)
+            if (Interlocked.Exchange(ref _shutdownCalled, 1) == 1) return;
+
             var logClosed = false;
             var exitCode = 0;
 
             try
             {
-                // process only once
-                if (_shutdownCalled) return;
-                _shutdownCalled = true;
-
                 // announce we're stopping
                 Variables.ShuttingDown = true;
 
@@ -170,11 +169,25 @@ namespace HASS.Agent.Functions
                     Variables.MainForm?.HideTrayIcon();
 
                     // stop hotkey
-                    Variables.MainForm?.Invoke(new MethodInvoker(delegate
+                    if (Variables.MainForm is { IsHandleCreated: true, IsDisposed: false, Disposing: false } mainForm)
                     {
-                        Variables.InternalHotKeyManager?.ReloadQuickActionsHotKeys();
-                        //Variables.HotKeyListener?.Dispose();
-                    }));
+                        try
+                        {
+                            mainForm.Invoke(new MethodInvoker(delegate
+                            {
+                                Variables.InternalHotKeyManager?.ReloadQuickActionsHotKeys();
+                                //Variables.HotKeyListener?.Dispose();
+                            }));
+                        }
+                        catch (ObjectDisposedException)
+                        {
+                            // form already disposed during shutdown
+                        }
+                        catch (InvalidOperationException)
+                        {
+                            // handle not created or already destroyed during shutdown
+                        }
+                    }
 
                     // stop bt listener
                     BluetoothManager.StopLeScan();
