@@ -218,20 +218,17 @@ namespace HASS.Agent.Managers
 
         private static void SystemEventsOnSessionEnding(object sender, SessionEndingEventArgs e)
         {
-            // this means our session is ending, process as fast as possible
-            Task.Run(() => Variables.MqttManager.AnnounceAvailabilityAsync(true));
-
+            // query phase only: defer teardown to WM_ENDSESSION (wParam != 0) / SessionEnded
+            // so we do not exit while Windows is still querying other windows or if shutdown is cancelled
             switch (e.Reason)
             {
                 case SessionEndReasons.Logoff:
                     Log.Information("[SYSTEMSTATE] Session ending: logging off");
-                    Task.Run(() => HelperFunctions.ShutdownAsync(TimeSpan.Zero));
                     LastSystemStateEvent = SystemStateEvent.Logoff;
                     break;
 
                 case SessionEndReasons.SystemShutdown:
                     Log.Information("[SYSTEMSTATE] Session ending: system shutting down");
-                    Task.Run(() => HelperFunctions.ShutdownAsync(TimeSpan.Zero));
                     LastSystemStateEvent = SystemStateEvent.SystemShutdown;
                     break;
             }

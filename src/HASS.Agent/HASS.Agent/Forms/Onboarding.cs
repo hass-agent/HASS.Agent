@@ -71,7 +71,8 @@ namespace HASS.Agent.Forms
 
         private async void Onboarding_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (_forceClose) return;
+            if (_forceClose || Variables.ShuttingDown || e.CloseReason is CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing)
+                return;
             if (!await _onboardingManager.ConfirmBeforeCloseAsync()) e.Cancel = true;
         }
 

@@ -125,7 +125,7 @@ namespace HASS.Agent.Forms
                     return;
 
                 // prepare the tray icon config
-                SystemEvents.DisplaySettingsChanged += (s, a) => RefreshTrayIcon();
+                SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
                 ProcessTrayIcon();
 
                 InitializeHotkeys();
@@ -175,9 +175,12 @@ namespace HASS.Agent.Forms
 
         private void OnProcessExit(object? sender, EventArgs e)
         {
+            SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
             AudioManager.Shutdown();
             NotificationManager.Exit();
         }
+
+        private void SystemEvents_DisplaySettingsChanged(object? sender, EventArgs e) => RefreshTrayIcon();
 
         /// <summary>
         /// Listen to Windows messages
@@ -188,7 +191,18 @@ namespace HASS.Agent.Forms
             switch (m.Msg)
             {
                 case NativeMethods.WM_QUERYENDSESSION:
-                    SystemStateManager.ProcessSessionEnd();
+                    // query phase only: let base.WndProc raise Main_FormClosing(WindowsShutDown) and return TRUE
+                    break;
+
+                case NativeMethods.WM_ENDSESSION:
+                    if (m.WParam != IntPtr.Zero)
+                    {
+                        Variables.ShuttingDown = true;
+                        _isClosing = true;
+                        SystemStateManager.ProcessSessionEnd();
+                        m.Result = IntPtr.Zero;
+                        return;
+                    }
                     break;
 
                 case NativeMethods.WM_POWERBROADCAST:
@@ -351,6 +365,20 @@ namespace HASS.Agent.Forms
             if (_isClosing)
                 return;
 
+            // allow OS shutdown query without vetoing WM_QUERYENDSESSION;
+            // actual teardown runs on WM_ENDSESSION (wParam != 0) / SystemEvents.SessionEnded
+            if (e.CloseReason == CloseReason.WindowsShutDown)
+                return;
+
+            // allow Task Manager close without canceling
+            if (e.CloseReason == CloseReason.TaskManagerClosing)
+            {
+                Variables.ShuttingDown = true;
+                _isClosing = true;
+                Task.Run(() => HelperFunctions.ShutdownAsync(TimeSpan.Zero));
+                return;
+            }
+
             Invoke(() =>
             {
                 HelperFunctions.GetForm("QuickActions")?.Close();
@@ -385,28 +413,55 @@ namespace HASS.Agent.Forms
         /// </summary>
         internal void HideTrayIcon()
         {
+            SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
+
             if (!IsHandleCreated)
                 return;
-            if (IsDisposed)
+            if (IsDisposed || Disposing)
                 return;
 
-            Invoke(new MethodInvoker(delegate
-            {
-                NotifyIcon.Visible = false;
-            }));
-        }
-
-        internal void RefreshTrayIcon()
-        {
-            var iconResourceName = Variables.AppSettings.TrayIconUseModern ? "ModernNotifyIcon" : "NotifyIcon.Icon";
-            if (new System.Resources.ResourceManager(typeof(Main)).GetObject(iconResourceName) is Icon icon)
+            try
             {
                 Invoke(new MethodInvoker(delegate
                 {
                     NotifyIcon.Visible = false;
-                    NotifyIcon.Icon = icon;
-                    NotifyIcon.Visible = true;
                 }));
+            }
+            catch (ObjectDisposedException)
+            {
+                // form already disposed during shutdown
+            }
+            catch (InvalidOperationException)
+            {
+                // handle not created or already destroyed during shutdown
+            }
+        }
+
+        internal void RefreshTrayIcon()
+        {
+            if (!IsHandleCreated || IsDisposed || Disposing || Variables.ShuttingDown)
+                return;
+
+            var iconResourceName = Variables.AppSettings.TrayIconUseModern ? "ModernNotifyIcon" : "NotifyIcon.Icon";
+            if (new System.Resources.ResourceManager(typeof(Main)).GetObject(iconResourceName) is Icon icon)
+            {
+                try
+                {
+                    Invoke(new MethodInvoker(delegate
+                    {
+                        NotifyIcon.Visible = false;
+                        NotifyIcon.Icon = icon;
+                        NotifyIcon.Visible = true;
+                    }));
+                }
+                catch (ObjectDisposedException)
+                {
+                    // form already disposed during shutdown
+                }
+                catch (InvalidOperationException)
+                {
+                    // handle not created or already destroyed during shutdown
+                }
             }
         }
 
