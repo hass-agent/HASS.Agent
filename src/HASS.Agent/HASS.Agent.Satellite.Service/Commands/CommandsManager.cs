@@ -210,7 +210,7 @@ namespace HASS.Agent.Satellite.Service.Commands
                             continue;
 
                         var commandIndex = Variables.Commands.FindIndex(x => x.Id == abstractCommand.Id);
-                        if (commandIndex == -1)
+                        if (commandIndex != -1)
                         {
                             await abstractCommand.UnPublishAutoDiscoveryConfigAsync();
                             await Variables.MqttManager.UnsubscribeAsync(abstractCommand);
@@ -302,7 +302,7 @@ namespace HASS.Agent.Satellite.Service.Commands
                 var currentCommands = Variables.Commands.Select(StoredCommands.ConvertAbstractToConfigured).ToList();
 
                 // create the to-be-deleted list
-                var toBeDeletedCommands = currentCommands.Where(command => command != null).Where(command => currentCommands.Any(x => x?.Id == command?.Id)).ToList();
+                var toBeDeletedCommands = currentCommands.Where(command => command != null && commands.All(x => x.Id != command.Id)).ToList();
 
                 // log what we're doing
                 Log.Information("[COMMANDSMANAGER] Processing {count} received command(s), deleting {del} command(s) ..", commands.Count, toBeDeletedCommands.Count);
